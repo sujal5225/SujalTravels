@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-dark: #050505;
+  --color-accent-primary: #FFFFFF;
+  --color-accent-secondary: #afff00;
+  --color-accent-vibrant: #afff00;
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-glass-dark: rgba(0, 0, 0, 0.2);
+
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-outfit: 'Outfit', 'Inter', sans-serif;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes anti-gravity {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    33% {
+      transform: translateY(-15px) rotate(2deg);
+    }
+
+    66% {
+      transform: translateY(10px) rotate(-2deg);
+    }
+  }
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-anti-gravity: anti-gravity 10s ease-in-out infinite;
+}
+
+body {
+  @apply bg-dark text-white overflow-x-hidden;
+  font-family: var(--font-inter);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent-secondary/50 rounded-full hover:bg-accent-secondary;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.glass-accent {
+  @apply bg-accent-primary/5 backdrop-blur-md border border-accent-primary/20;
+}
+
+/* Gradient Text */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-primary via-white to-accent-secondary;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
